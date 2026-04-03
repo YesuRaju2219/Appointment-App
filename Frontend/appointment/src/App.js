@@ -5,7 +5,7 @@ function App() {
   const [form, setForm] = useState({});
   const [appointments, setAppointments] = useState([]);
 
-  const API = "http://127.0.0.1:5000";
+  const API = "https://appointment-app-3-4chk.onrender.com";
 
   const register = () => {
     fetch(`${API}/register`, {
