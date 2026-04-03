@@ -6,7 +6,7 @@ import psycopg2
 app = Flask(__name__)
 CORS(app)
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL") or "postgresql://appointment_db_hjgg_user:K9CRNXNL5ba1lfUGJyYZ09IS4yhdrk1h@dpg-d77psoh4bi0s73f327ng-a.oregon-postgres.render.com/appointment_db_hjgg"
 
 def get_db():
     return psycopg2.connect(DATABASE_URL)
@@ -117,6 +117,10 @@ def delete(id):
     cur.close()
     conn.close()
     return jsonify({"message": "Deleted"})
+
+@app.route("/")
+def hello_world():
+    return "Hello World"
 
 if __name__ == "__main__":
     app.run(debug=True)
